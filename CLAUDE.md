@@ -30,3 +30,10 @@ CH 「플레이어 피구라 컨트롤러」(`includes/system/player_figura_cont
 
 - 매듭마다 로컬 커밋 · 하네스 `projects/figura_controller/progress.md` 에 엔트리
 - 출력은 촬영용 출력 규율을 따른다 — 명령 응답은 친 사람에게만 · 콘솔은 `debug` 설정일 때만
+
+## 26.3 가지 (시험 · 하네스 M43)
+
+- Paper · Purpur 26.3 용 시험 가지 `26.3` 은 **별도 작업 폴더** `../FiguraController_26.3`(git worktree)에 있다 — 코드 · 규약은 main 과 같고 pom 만 26.3(`release 25` · `paper-api 26.3.build.214-stable`)
+- 규약(`protocol/`)을 고치면 두 가지와 코어 두 가지에 같게
+- 배포 `projects/mc_repositories/tools/deploy_263.py`(시험 서버) · 푸시 `repos.py publish figuracontroller_263` · 릴리스 `repos.py release figuracontroller_263`(«Latest» 아님)
+- README 는 main 과 **같은 바이트**로 둔다 — main 에서 README 를 고치면 이 가지에도 복사한다
