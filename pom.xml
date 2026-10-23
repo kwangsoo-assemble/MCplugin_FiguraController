@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>figuracontroller</artifactId>
-    <version>0.2.1</version>
+    <version>0.2.1+26.3</version>
     <name>FiguraController</name>
     <description>Server-owned Figura state store and signal bus for Paper / Purpur 1.21.8</description>
     <url>https://github.com/kwangsoo-assemble/MCplugin_FiguraController</url>
@@ -33,7 +33,7 @@
                 <version>3.13.0</version>
                 <configuration>
                     <showDeprecation>true</showDeprecation>
-                    <release>21</release>
+                    <release>25</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -70,7 +70,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.8-R0.1-SNAPSHOT</version>
+            <version>26.3.build.214-stable</version>
             <scope>provided</scope>
         </dependency>
         <!-- FiguraFSB 플러그인 — CHFeatures 와 같은 로컬 설치(install-file) · 서버의 FSB 판과 맞춘다 -->
