@@ -10,7 +10,7 @@
 |---|---|
 | Server | Paper / Purpur 1.21.8 · Java 21 |
 | Required plugin | **FiguraFSB** — [MCplugin_FiguraFSB_quadaFork](https://github.com/kwangsoo-assemble/MCplugin_FiguraFSB_quadaFork) |
-| Companion client | **Figura fork** `0.1.6-but-ai-edited.1` or later — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (the official Figura cannot receive states) |
+| Companion client | **Figura fork** `0.1.6-but-ai-edited.1` or later (now named like `0.1.6.4`) — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (the official Figura cannot receive states) |
 | Protocol | a single FSB custom packet `figuracontroller:v1` (binary · once at the end of a tick · changes only) |
 | License | MIT |
 
@@ -142,7 +142,7 @@ the same files — change both together when the protocol changes. Test vectors 
 |---|---|
 | 서버 | Paper / Purpur 1.21.8 · Java 21 |
 | 필요 플러그인 | **FiguraFSB** — [MCplugin_FiguraFSB_quadaFork](https://github.com/kwangsoo-assemble/MCplugin_FiguraFSB_quadaFork) |
-| 짝 클라이언트 | **Figura 포크** `0.1.6-but-ai-edited.1` 이후 — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (공식 Figura 는 상태를 못 받는다) |
+| 짝 클라이언트 | **Figura 포크** `0.1.6-but-ai-edited.1` 이후(지금 이름으로 `0.1.6.4` 까지) — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (공식 Figura 는 상태를 못 받는다) |
 | 규약 | FSB 커스텀 패킷 하나 `figuracontroller:v1` (이진 · 틱 끝에 한 번 · 바뀐 것만) |
 | 라이선스 | MIT |
 
