@@ -39,7 +39,7 @@ CH 「플레이어 피구라 컨트롤러」(`includes/system/player_figura_cont
 - 배포 `projects/mc_repositories/tools/deploy_264.py`(시험 서버) · 푸시 `repos.py publish figuracontroller_264` · 릴리스 `repos.py release figuracontroller_264`(«Latest» 아님)
 - README 는 main 과 **같은 바이트**로 둔다
 
-## 26.3 가지 (시험 · 하네스 M43)
+## 26.3 가지 (하네스 M43 · 2026-12-11 지원 끝 — 가지 · 원격 가지 · 작업 폴더를 지웠다 · 26.4 가 이어받았다 · 아래는 이력)
 
 - Paper · Purpur 26.3 용 시험 가지 `26.3` 은 **별도 작업 폴더** `../FiguraController_26.3`(git worktree)에 있다 — 코드 · 규약은 main 과 같고 pom 만 26.3(`release 25` · `paper-api 26.3.build.214-stable`)
 - 규약(`protocol/`)을 고치면 두 가지와 코어 두 가지에 같게
