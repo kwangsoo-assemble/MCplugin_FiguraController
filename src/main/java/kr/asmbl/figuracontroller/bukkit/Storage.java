@@ -101,7 +101,7 @@ final class Storage {
         } else if (e instanceof Player || isKnownPlayer(id)) {
             due.putIfAbsent(id, due0);
         } else {
-            debug("저장 못 하는 대상(접속한 적 없는 UUID · 내려간 몹) — 메모리에만: " + id);
+            debug("저장 못 하는 대상(접속한 적 없는 UUID, 내려간 몹). 메모리에만: " + id);
         }
     }
 
@@ -222,7 +222,7 @@ final class Storage {
         List<String> skipped = new ArrayList<>();
         Map<String, Entry> m = PersistCodec.read(j, global, Bukkit.getCurrentTick(), skipped);
         store.install(id, m);
-        if (!skipped.isEmpty()) plugin.getLogger().warning("저장 파일에서 못 읽은 상태 " + skipped + " — " + (id == null ? "전역" : id));
+        if (!skipped.isEmpty()) plugin.getLogger().warning("저장 파일에서 못 읽은 상태 " + skipped + ": " + (id == null ? "전역" : id));
     }
 
     /** `clear all confirm` — 접속 안 한 플레이어 파일까지 */
@@ -261,7 +261,7 @@ final class Storage {
         try {
             install(e.getUniqueId(), JsonParser.parseString(t).getAsJsonObject(), false);
         } catch (RuntimeException ex) {
-            plugin.getLogger().warning("몹 PDC 를 못 읽었다: " + e.getType() + " " + e.getUniqueId() + " — " + ex.getMessage());
+            plugin.getLogger().warning("몹 PDC 를 못 읽었다: " + e.getType() + " " + e.getUniqueId() + ": " + ex.getMessage());
         }
     }
 

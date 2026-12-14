@@ -104,7 +104,7 @@ class CompletionRulesTest {
         assertEquals(List.of("fine"), r.stateValues("c", CTX));
         String all = String.join("\n", r.warnings());
         assertTrue(all.contains("$nope") && all.contains("f0.yml: states.b") && all.contains("목록 안에 목록")
-                && all.contains("모르는 칸 «list»") && all.contains("f1.yml: 맨 위"), all);
+                && all.contains("모르는 칸 <list>") && all.contains("f1.yml: 맨 위"), all);
         assertEquals(3, r.fileCount(), "빈 파일도 센다");
         assertThrows(IllegalArgumentException.class, () -> CompletionRules.parseYaml("states: [unclosed"));
     }

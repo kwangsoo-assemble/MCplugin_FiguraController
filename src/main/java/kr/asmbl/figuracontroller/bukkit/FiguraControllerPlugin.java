@@ -118,7 +118,7 @@ public final class FiguraControllerPlugin extends JavaPlugin implements Listener
 
     private void handlePacket(UUID sender, UUID avatarOwner, byte[] data) {
         if (!sender.equals(avatarOwner)) {
-            debug("호스트가 아닌 아바타의 패킷은 버린다 — 보낸 사람 " + sender + " · 아바타 " + avatarOwner);
+            debug("호스트가 아닌 아바타의 패킷은 버린다. 보낸 사람 " + sender + ", 아바타 " + avatarOwner);
             return;
         }
         Player p = Bukkit.getPlayer(sender);
@@ -127,12 +127,12 @@ public final class FiguraControllerPlugin extends JavaPlugin implements Listener
         try {
             op = C2S.read(data);
         } catch (ProtocolException e) {
-            debug("깨진 패킷 — " + p.getName() + ": " + e.getMessage());
+            debug("깨진 패킷: " + p.getName() + ": " + e.getMessage());
             return;
         }
         if (op instanceof C2S.Hello h) {
-            if (dispatcher.hello(sender, h.version())) debug("HELLO — " + p.getName());
-            else getLogger().warning("규약판이 다르다 — " + p.getName() + " 클라 v" + h.version() + " · 서버 v" + Protocol.VERSION + " (코어를 맞춘다)");
+            if (dispatcher.hello(sender, h.version())) debug("HELLO: " + p.getName());
+            else getLogger().warning("규약판이 다르다. " + p.getName() + " 클라 v" + h.version() + ", 서버 v" + Protocol.VERSION + " (코어를 맞춘다)");
         } else if (op instanceof C2S.Signal s) {
             Bukkit.getPluginManager().callEvent(new FiguraSignalReceiveEvent(p, s.name(), s.data()));
         }
@@ -163,7 +163,7 @@ public final class FiguraControllerPlugin extends JavaPlugin implements Listener
         Bukkit.getScheduler().runTaskLater(this, () -> {
             Player q = Bukkit.getPlayer(id);
             if (q != null && FiguraFSBApi.isConnected(id) && !dispatcher.isReady(id)) {
-                getLogger().warning("FSB 는 연결됐는데 HELLO 가 없다(옛 코어?) — " + q.getName() + " · 이 사람은 상태를 못 받는다");
+                getLogger().warning("FSB 는 연결됐는데 HELLO 가 없다(옛 코어?). " + q.getName() + ", 이 사람은 상태를 못 받는다");
             }
         }, settings.oldCoreWarnTicks());
     }

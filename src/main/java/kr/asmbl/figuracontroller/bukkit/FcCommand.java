@@ -131,7 +131,7 @@ final class FcCommand implements TabExecutor {
                 case "preset" -> preset(s, args);
                 case "status" -> status(s, args);
                 case "help" -> usage(s);
-                default -> throw new CmdError("모르는 하위 명령: " + args[0] + " — 하위 명령이 먼저 온다(/fc state set <대상> <이름> <값>) · /fc help");
+                default -> throw new CmdError("모르는 하위 명령: " + args[0] + ". 하위 명령이 먼저 온다(/fc state set <대상> <이름> <값>), /fc help");
             }
         } catch (CmdError | IllegalArgumentException e) {
             s.sendMessage("§c" + e.getMessage());
@@ -144,11 +144,11 @@ final class FcCommand implements TabExecutor {
     private void usage(CommandSender s) {
         s.sendMessage("§e/fc state get <대상> [이름]");
         s.sendMessage("§e/fc state set <대상> <이름> <값> §7[--private] [--transient] [--expire <틱>]");
-        s.sendMessage("§e/fc state unset <대상> <이름> §7· §e/fc state clear <대상> | all confirm");
+        s.sendMessage("§e/fc state unset <대상> <이름>§7, §e/fc state clear <대상> | all confirm");
         s.sendMessage("§e/fc signal <대상> <이름> [데이터] §7[--to self|trackers|all]");
-        s.sendMessage("§e/fc preset list | show <이름> | save <이름> <대상> [상태…] | load <이름> <대상…> | delete <이름>");
-        s.sendMessage("§e/fc status [대상] §7— 자동완성 후보는 plugins/FiguraController/completions/*.yml");
-        s.sendMessage("§7대상 = 플레이어 이름 · 선택자 · UUID · global — 값 = JSON(아니면 글)");
+        s.sendMessage("§e/fc preset list | show <이름> | save <이름> <대상> [상태...] | load <이름> <대상...> | delete <이름>");
+        s.sendMessage("§e/fc status [대상]§7: 자동완성 후보는 plugins/FiguraController/completions/*.yml");
+        s.sendMessage("§7대상 = 플레이어 이름, 선택자, UUID, global. 값 = JSON(아니면 글)");
     }
 
     private void feedback(CommandSender s, String m) {
@@ -156,12 +156,12 @@ final class FcCommand implements TabExecutor {
     }
 
     private void state(CommandSender s, String[] args) {
-        if (args.length < 3) throw new CmdError("/fc state get|set|unset|clear <대상> …");
+        if (args.length < 3) throw new CmdError("/fc state get|set|unset|clear <대상> ...");
         String op = args[1].toLowerCase(Locale.ROOT);
         if (op.equals("clear") && args[2].equalsIgnoreCase("all")) {
-            if (args.length < 4 || !args[3].equalsIgnoreCase("confirm")) throw new CmdError("전역 + 모든 대상 + 저장 파일까지 지운다 — /fc state clear all confirm");
+            if (args.length < 4 || !args[3].equalsIgnoreCase("confirm")) throw new CmdError("전역 + 모든 대상 + 저장 파일까지 지운다. /fc state clear all confirm");
             int n = api.clearAll();
-            s.sendMessage("§7모두 지웠다 — 상태 " + n + "개 · 저장 파일");
+            s.sendMessage("§7모두 지웠다(상태 " + n + "개, 저장 파일)");
             return;
         }
         List<UUID> targets = targets(s, args[2]);
@@ -179,18 +179,18 @@ final class FcCommand implements TabExecutor {
                 StateOptions o = new StateOptions(!f.transientState(), f.priv(), f.expire());
                 int changed = 0;
                 for (UUID t : targets) if (api.setInternal(t, name, v, o, ChangeCause.COMMAND)) changed++;
-                feedback(s, name + " = " + v + " — 대상 " + targets.size() + " · 바뀜 " + changed);
+                feedback(s, name + " = " + v + ", 대상 " + targets.size() + ", 바뀜 " + changed);
             }
             case "unset" -> {
                 if (args.length < 4) throw new CmdError("/fc state unset <대상> <이름>");
                 int n = 0;
                 for (UUID t : targets) if (api.unsetInternal(t, args[3], ChangeCause.COMMAND)) n++;
-                feedback(s, args[3] + " 지움 — " + n + "대상");
+                feedback(s, args[3] + " 지움: " + n + "대상");
             }
             case "clear" -> {
                 int n = 0;
                 for (UUID t : targets) n += api.clearInternal(t, ChangeCause.CLEAR);
-                feedback(s, "지움 — 상태 " + n + "개");
+                feedback(s, "지움: 상태 " + n + "개");
             }
             default -> throw new CmdError("/fc state get|set|unset|clear");
         }
@@ -206,19 +206,19 @@ final class FcCommand implements TabExecutor {
             Audience a = f.to() != null ? f.to() : (t == null ? Audience.ALL : Audience.TRACKERS);
             api.signalInternal(t, name, data, a);
         }
-        feedback(s, "신호 " + name + " — 대상 " + targets.size());
+        feedback(s, "신호 " + name + ", 대상 " + targets.size());
     }
 
     private void preset(CommandSender s, String[] args) throws IOException {
         if (args.length < 2) throw new CmdError("/fc preset list | show | save | load | delete");
         switch (args[1].toLowerCase(Locale.ROOT)) {
-            case "list" -> s.sendMessage("§7프리셋: §f" + String.join(" · ", presets.list()));
+            case "list" -> s.sendMessage("§7프리셋: §f" + String.join(", ", presets.list()));
             case "show" -> {
                 if (args.length < 3) throw new CmdError("/fc preset show <이름>");
                 for (String line : presets.raw(args[2]).split("\n")) s.sendMessage("§7" + line);
             }
             case "save" -> {
-                if (args.length < 4) throw new CmdError("/fc preset save <이름> <대상> [상태…]");
+                if (args.length < 4) throw new CmdError("/fc preset save <이름> <대상> [상태...]");
                 List<UUID> t = targets(s, args[3]);
                 if (t.size() != 1) throw new CmdError("대상은 하나만");
                 storage.ensureLoaded(t.get(0));
@@ -227,14 +227,14 @@ final class FcCommand implements TabExecutor {
                 JsonObject j = st == null ? new JsonObject() : PresetCodec.write(st, names);
                 if (j.isEmpty()) throw new CmdError("담을 상태가 없다");
                 presets.save(args[2], j);
-                s.sendMessage("§7프리셋 " + args[2] + " 저장 — 상태 " + j.size() + "개");
+                s.sendMessage("§7프리셋 " + args[2] + " 저장: 상태 " + j.size() + "개");
             }
             case "load" -> {
-                if (args.length < 4) throw new CmdError("/fc preset load <이름> <대상…>");
+                if (args.length < 4) throw new CmdError("/fc preset load <이름> <대상...>");
                 List<UUID> targets = new ArrayList<>();
                 for (int i = 3; i < args.length; i++) targets.addAll(targets(s, args[i]));
                 int n = api.applyPresetInternal(args[2], targets);
-                feedback(s, "프리셋 " + args[2] + " — 대상 " + targets.size() + " · 바뀜 " + n);
+                feedback(s, "프리셋 " + args[2] + ", 대상 " + targets.size() + ", 바뀜 " + n);
             }
             case "delete" -> {
                 if (args.length < 3) throw new CmdError("/fc preset delete <이름>");
@@ -265,11 +265,11 @@ final class FcCommand implements TabExecutor {
             else if (e != null) mobs++;
             else other++;
         }
-        s.sendMessage("§eFiguraController " + host.version() + " §7· 규약 figuracontroller:v1 (판 " + kr.asmbl.figuracontroller.protocol.Protocol.VERSION + ")");
+        s.sendMessage("§eFiguraController " + host.version() + "§7, 규약 figuracontroller:v1 (판 " + kr.asmbl.figuracontroller.protocol.Protocol.VERSION + ")");
         s.sendMessage("§7준비된 클라 " + ready.size() + ": §f" + String.join(" ", ready));
-        if (!noHello.isEmpty()) s.sendMessage("§cFSB 연결 · HELLO 없음(옛 코어?) " + noHello.size() + ": §f" + String.join(" ", noHello));
-        s.sendMessage("§7메모리 대상: 접속한 플레이어 " + players + " · 몹 " + mobs + " · 그 밖(접속 안 함 · 저장 대기) " + other + " · 전역 상태 " + store.global().entries().size());
-        s.sendMessage("§7저장 대기 " + storage.pendingSaves() + " · 보낸 패킷 " + st[0] + " · " + st[1] + " B (켠 뒤로)");
+        if (!noHello.isEmpty()) s.sendMessage("§cFSB 연결, HELLO 없음(옛 코어?) " + noHello.size() + ": §f" + String.join(" ", noHello));
+        s.sendMessage("§7메모리 대상: 접속한 플레이어 " + players + ", 몹 " + mobs + ", 그 밖(접속 안 함, 저장 대기) " + other + ", 전역 상태 " + store.global().entries().size());
+        s.sendMessage("§7저장 대기 " + storage.pendingSaves() + ", 보낸 패킷 " + st[0] + ", " + st[1] + " B (켠 뒤로)");
         s.sendMessage("§7" + completions.summary());
     }
 
@@ -283,7 +283,7 @@ final class FcCommand implements TabExecutor {
             if (e.priv) priv++;
             if (!e.persist) tr++;
         }
-        s.sendMessage("§e" + describe(t) + " §7— 상태 " + n + " (비공개 " + priv + " · 저장 안 함 " + tr + ")");
+        s.sendMessage("§e" + describe(t) + "§7: 상태 " + n + " (비공개 " + priv + ", 저장 안 함 " + tr + ")");
         if (t == null) {
             s.sendMessage("§7받는 사람: 준비된 전원 " + dispatcher.ready().size());
             return;
@@ -301,17 +301,17 @@ final class FcCommand implements TabExecutor {
         String who = describe(t);
         if (name != null) {
             Entry e = ss == null ? null : ss.get(name);
-            s.sendMessage("§e" + who + " §7· §f" + name + (e == null ? " §7(없음)" : " = " + render(e)));
+            s.sendMessage("§e" + who + "§7, §f" + name + (e == null ? " §7(없음)" : " = " + render(e)));
             return;
         }
         int n = ss == null ? 0 : ss.entries().size();
-        s.sendMessage("§e" + who + " §7— 상태 " + n);
+        s.sendMessage("§e" + who + "§7: 상태 " + n);
         if (ss != null) for (Map.Entry<String, Entry> e : ss.entries().entrySet()) s.sendMessage(" §f" + e.getKey() + " = " + render(e.getValue()));
     }
 
     private static String render(Entry e) {
         String v = e.value.toString();
-        if (v.length() > 200) v = v.substring(0, 200) + "…";
+        if (v.length() > 200) v = v.substring(0, 200) + "...";
         StringBuilder sb = new StringBuilder(v);
         if (e.priv) sb.append(" §8[비공개]");
         if (!e.persist) sb.append(" §8[저장 안 함]");
@@ -368,7 +368,7 @@ final class FcCommand implements TabExecutor {
             out.add(op.getUniqueId());
             return out;
         }
-        throw new CmdError("대상을 못 찾았다: " + t + " (플레이어 이름 · 선택자 · UUID · global)");
+        throw new CmdError("대상을 못 찾았다: " + t + " (플레이어 이름, 선택자, UUID, global)");
     }
 
     // ── 탭

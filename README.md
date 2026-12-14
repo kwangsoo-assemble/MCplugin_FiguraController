@@ -115,7 +115,7 @@ There is a separate test branch, [`26.4`](https://github.com/kwangsoo-assemble/M
 `main` (1.21.8) is unchanged, and this README is kept identical on both branches (`main` and `26.4`). 26.3 is not supported (the old `+26.3` releases are still there).
 
 - The code and the protocol (`figuracontroller:v1`) are the same as on `main` — only the build setup was moved to 26.4 (Java 25 · `paper-api 26.4.build.58-alpha`).
-- Version `0.2.2+26.4` · release not yet — it will be `v0.2.2+26.4`, not marked as "Latest".
+- Version `0.2.3+26.4` · release not yet — it will be `v0.2.3+26.4`, not marked as "Latest".
 - It needs the `26.4` branch of FiguraFSB, and the companion client is the `26.4` branch of MCmod_Figura_quadaFork.
 - Building — a Java 25 JDK · the same as "Building" below (install the FiguraFSB 26.4 jar into the local Maven repository, then `./mvnw package`).
 
@@ -257,7 +257,7 @@ Paper · Purpur **26.4** 용 시험 가지 [`26.4`](https://github.com/kwangsoo-
 main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4`)에 같은 글로 둔다. 26.3 은 지원하지 않는다(옛 `+26.3` 릴리스는 남아 있다).
 
 - 코드 · 규약(`figuracontroller:v1`)은 main 과 같다 — 빌드 설정만 26.4 로 올렸다(Java 25 · `paper-api 26.4.build.58-alpha`).
-- 버전 `0.2.2+26.4` · 릴리스는 아직 없다 — `v0.2.2+26.4` 로 내고 «Latest» 로 표시하지 않는다.
+- 버전 `0.2.3+26.4` · 릴리스는 아직 없다 — `v0.2.3+26.4` 로 내고 «Latest» 로 표시하지 않는다.
 - 필요 플러그인은 FiguraFSB 의 `26.4` 가지, 짝 클라이언트는 MCmod_Figura_quadaFork 의 `26.4` 가지다.
 - 빌드 — Java 25 JDK · 아래 «빌드» 와 같다(FiguraFSB 26.4 jar 를 로컬 Maven 에 설치한 뒤 `./mvnw package`).
 

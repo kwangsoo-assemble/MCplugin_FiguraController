@@ -46,7 +46,7 @@ public final class Audience {
             case "self" -> SELF;
             case "trackers" -> TRACKERS;
             case "all" -> ALL;
-            default -> throw new IllegalArgumentException("audience: self · trackers · all");
+            default -> throw new IllegalArgumentException("audience: self, trackers, all");
         };
     }
 

@@ -111,7 +111,7 @@ public final class CompletionRules {
             Object ls = root.get("lists");
             if (ls == null) continue;
             if (!(ls instanceof Map<?, ?> lm)) {
-                warn.add(f.getKey() + ": lists 는 «이름: [값, …]» 꼴이어야 한다");
+                warn.add(f.getKey() + ": lists 는 <이름: [값, ...]> 꼴이어야 한다");
                 continue;
             }
             for (Map.Entry<?, ?> e : lm.entrySet()) {
@@ -119,9 +119,9 @@ public final class CompletionRules {
                 String where = f.getKey() + ": lists." + name;
                 List<String> items = scalars(e.getValue(), where, warn);
                 if (items == null) continue;
-                for (String it : items) if (it.startsWith("$") && !it.startsWith("$$")) warn.add(where + " — 목록 안에서는 " + it + " 를 못 부른다(글자로 둔다)");
+                for (String it : items) if (it.startsWith("$") && !it.startsWith("$$")) warn.add(where + ": 목록 안에서는 " + it + " 를 못 부른다(글자로 둔다)");
                 List<String> into = lists.computeIfAbsent(name, k -> new ArrayList<>());
-                if (!into.isEmpty()) warn.add(where + " — 같은 이름의 목록이 이미 있다 · 뒤에 이어 붙인다");
+                if (!into.isEmpty()) warn.add(where + ": 같은 이름의 목록이 이미 있다. 뒤에 이어 붙인다");
                 for (String it : items) into.add(it.startsWith("$$") ? it.substring(1) : it);
             }
         }
@@ -133,7 +133,7 @@ public final class CompletionRules {
             Map<String, Object> root = rootMap(f.getKey(), f.getValue(), null);
             if (root == null) continue;
             for (String k : root.keySet()) {
-                if (!k.equals("lists") && !k.equals("states") && !k.equals("signals")) warn.add(f.getKey() + ": 모르는 칸 «" + k + "» — lists · states · signals 만 읽는다");
+                if (!k.equals("lists") && !k.equals("states") && !k.equals("signals")) warn.add(f.getKey() + ": 모르는 칸 <" + k + ">: lists, states, signals 만 읽는다");
             }
             rules(f.getKey(), "states", root.get("states"), lists, states, stateNames, false, warn);
             rules(f.getKey(), "signals", root.get("signals"), lists, signals, signalNames, true, warn);
@@ -150,7 +150,7 @@ public final class CompletionRules {
             for (Map.Entry<?, ?> e : m.entrySet()) out.put(String.valueOf(e.getKey()), e.getValue());
             return out;
         }
-        if (warn != null) warn.add(file + ": 맨 위가 «lists: / states: / signals:» 꼴이 아니다 — 파일을 건너뛴다");
+        if (warn != null) warn.add(file + ": 맨 위가 <lists: / states: / signals:> 꼴이 아니다. 파일을 건너뛴다");
         return null;
     }
 
@@ -158,7 +158,7 @@ public final class CompletionRules {
                               Set<String> exactNames, boolean signal, List<String> warn) {
         if (raw == null) return;
         if (!(raw instanceof Map<?, ?> m)) {
-            if (!(raw instanceof String s && s.isEmpty())) warn.add(file + ": " + section + " 는 «이름: [후보, …]» 꼴이어야 한다");
+            if (!(raw instanceof String s && s.isEmpty())) warn.add(file + ": " + section + " 는 <이름: [후보, ...]> 꼴이어야 한다");
             return;
         }
         for (Map.Entry<?, ?> e : m.entrySet()) {
@@ -174,27 +174,27 @@ public final class CompletionRules {
                         long a = Long.parseLong(r.group(1));
                         long b = Long.parseLong(r.group(2));
                         if (a > b) {
-                            warn.add(where + " — 범위 " + s + " 는 작은 수가 먼저다 · 건너뛴다");
+                            warn.add(where + ": 범위 " + s + " 는 작은 수가 먼저다. 건너뛴다");
                             continue;
                         }
-                        if (b - a + 1 > MAX_RANGE) warn.add(where + " — 범위 " + s + " 가 " + MAX_RANGE + "개를 넘는다 · 앞 " + MAX_RANGE + "개만");
+                        if (b - a + 1 > MAX_RANGE) warn.add(where + ": 범위 " + s + " 가 " + MAX_RANGE + "개를 넘는다. 앞 " + MAX_RANGE + "개만");
                     }
                     kept.add(s);
                 } else if (s.equals("$online")) {
                     kept.add(s);
                 } else if (s.equals("$used")) {
-                    if (signal) warn.add(where + " — $used 는 상태에만 있다(신호는 저장하지 않는다) · 건너뛴다");
+                    if (signal) warn.add(where + ": $used 는 상태에만 있다(신호는 저장하지 않는다). 건너뛴다");
                     else kept.add(s);
                 } else if (lists.containsKey(s.substring(1))) {
                     kept.add(s);
                 } else {
-                    warn.add(where + " — 모르는 목록 " + s + " · 건너뛴다(목록은 lists: 에 · 고정 이름은 $online · $used)");
+                    warn.add(where + ": 모르는 목록 " + s + ", 건너뛴다(목록은 lists: 에, 고정 이름은 $online, $used)");
                 }
             }
             List<Pattern> pats = new ArrayList<>();
             for (String alt : key.split("\\|", -1)) {
                 if (alt.isEmpty()) {
-                    warn.add(where + " — 빈 이름(| 앞뒤) · 건너뛴다");
+                    warn.add(where + ": 빈 이름(| 앞뒤), 건너뛴다");
                     continue;
                 }
                 pats.add(glob(alt));
@@ -208,13 +208,13 @@ public final class CompletionRules {
     private static List<String> scalars(Object v, String where, List<String> warn) {
         if (v instanceof String s) return List.of(s);
         if (!(v instanceof List<?> l)) {
-            warn.add(where + " — 후보는 [값, …] 꼴이어야 한다 · 건너뛴다");
+            warn.add(where + ": 후보는 [값, ...] 꼴이어야 한다. 건너뛴다");
             return null;
         }
         List<String> out = new ArrayList<>();
         for (Object o : l) {
             if (o instanceof String s) out.add(s);
-            else warn.add(where + " — 목록 안에 목록 · 맵은 못 쓴다 · 그 칸을 건너뛴다(JSON 값이면 따옴표로 감싼다: '{\"x\":1}')");
+            else warn.add(where + ": 목록 안에 목록, 맵은 못 쓴다. 그 칸을 건너뛴다(JSON 값이면 따옴표로 감싼다: '{\"x\":1}')");
         }
         return out;
     }

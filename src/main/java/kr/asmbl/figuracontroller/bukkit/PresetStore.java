@@ -28,7 +28,7 @@ final class PresetStore {
     }
 
     private File file(String name) {
-        if (!PresetCodec.NAME.matcher(name).matches()) throw new IllegalArgumentException("프리셋 이름은 영문 · 숫자 · _ · - (64자까지): " + name);
+        if (!PresetCodec.NAME.matcher(name).matches()) throw new IllegalArgumentException("프리셋 이름은 영문, 숫자, _, - (64자까지): " + name);
         return new File(dir, name + ".json");
     }
 

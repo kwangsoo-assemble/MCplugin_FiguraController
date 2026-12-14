@@ -50,20 +50,20 @@ final class CompletionStore {
                 roots.put(f.getName(), CompletionRules.parseYaml(Files.readString(f.toPath(), StandardCharsets.UTF_8)));
             } catch (IOException | IllegalArgumentException e) {
                 bad++;
-                log.warning("자동완성 파일을 못 읽었다 — " + f.getName() + ": " + e.getMessage());
+                log.warning("자동완성 파일을 못 읽었다. " + f.getName() + ": " + e.getMessage());
             }
         }
         unreadable = bad;
         rules = CompletionRules.build(roots);
-        for (String w : rules.warnings()) log.warning("자동완성 — " + w);
+        for (String w : rules.warnings()) log.warning("자동완성: " + w);
         return rules;
     }
 
     /** `/fc status` 한 줄 */
     String summary() {
         CompletionRules r = rules();
-        return "자동완성 completions/ — 파일 " + r.fileCount() + (unreadable > 0 ? " §c(못 읽음 " + unreadable + ")§7" : "")
-                + " · 목록 " + r.listNames().size() + " · 상태 규칙 " + r.stateRuleCount() + " · 신호 규칙 " + r.signalRuleCount()
-                + (r.warnings().isEmpty() ? "" : " · §e경고 " + r.warnings().size() + "(콘솔)§7");
+        return "자동완성 completions/: 파일 " + r.fileCount() + (unreadable > 0 ? " §c(못 읽음 " + unreadable + ")§7" : "")
+                + ", 목록 " + r.listNames().size() + ", 상태 규칙 " + r.stateRuleCount() + ", 신호 규칙 " + r.signalRuleCount()
+                + (r.warnings().isEmpty() ? "" : ", §e경고 " + r.warnings().size() + "(콘솔)§7");
     }
 }
