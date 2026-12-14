@@ -144,9 +144,14 @@ final class FcCommand implements TabExecutor {
     private void usage(CommandSender s) {
         s.sendMessage("§e/fc state get <대상> [이름]");
         s.sendMessage("§e/fc state set <대상> <이름> <값> §7[--private] [--transient] [--expire <틱>]");
-        s.sendMessage("§e/fc state unset <대상> <이름>§7, §e/fc state clear <대상> | all confirm");
+        s.sendMessage("§e/fc state unset <대상> <이름>");
+        s.sendMessage("§e/fc state clear <대상> | all confirm");
         s.sendMessage("§e/fc signal <대상> <이름> [데이터] §7[--to self|trackers|all]");
-        s.sendMessage("§e/fc preset list | show <이름> | save <이름> <대상> [상태...] | load <이름> <대상...> | delete <이름>");
+        s.sendMessage("§e/fc preset list");
+        s.sendMessage("§e/fc preset show <이름>");
+        s.sendMessage("§e/fc preset save <이름> <대상> [상태...]");
+        s.sendMessage("§e/fc preset load <이름> <대상...>");
+        s.sendMessage("§e/fc preset delete <이름>");
         s.sendMessage("§e/fc status [대상]§7: 자동완성 후보는 plugins/FiguraController/completions/*.yml");
         s.sendMessage("§7대상 = 플레이어 이름, 선택자, UUID, global. 값 = JSON(아니면 글)");
     }
