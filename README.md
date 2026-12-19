@@ -13,7 +13,7 @@
 | Companion client | **Figura fork** `0.1.6-but-ai-edited.1` or later (now named like `0.1.6.4`) — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (the official Figura cannot receive states) |
 | Protocol | a single FSB custom packet `figuracontroller:v1` (binary · once at the end of a tick · changes only) |
 | License | MIT |
-| Minecraft 26.4.1 | A separate test branch, [`26.4.1`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/26.4.1) (see "26.4.1 branch" below) |
+| Minecraft 26.4.1 | `main` is the 26.4.1 build (see "26.4.1 build (main)" below) · the 1.21.8 build is on the [`1.21.8`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/1.21.8) branch |
 
 ⚠ Source comments and the full documentation (`API.md`) are in **Korean**.
 
@@ -109,14 +109,14 @@ plugins/FiguraController/
 entity PDC  figuracontroller:states   mob states
 ```
 
-## 26.4.1 branch (test build)
+## 26.4.1 build (main)
 
-There is a separate test branch, [`26.4.1`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/26.4.1), for Paper / Purpur **26.4.1**.
-`main` (1.21.8) is unchanged, and this README is kept identical on both branches (`main` and `26.4.1`). 26.3 is not supported (the old `+26.3` releases are still there).
+Since 2026-12-18, `main` is the Paper / Purpur **26.4.1** build. The 1.21.8 build moved to the [`1.21.8`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/1.21.8) branch.
+This README is kept identical on both branches (`main` and `1.21.8`). Outside this section it describes the 1.21.8 build. 26.3 is not supported (the old `+26.3` releases are still there).
 
-- The code and the protocol (`figuracontroller:v1`) are the same as on `main` — only the build setup was moved to 26.4.1 (Java 25 · `paper-api 26.4.1.build.72-alpha`).
-- Version `0.2.3+26.4.1` · release not yet — it will be `v0.2.3+26.4.1`, not marked as "Latest".
-- It needs the `26.4.1` branch of FiguraFSB, and the companion client is the `26.4.1` branch of MCmod_Figura_quadaFork.
+- The code and the protocol (`figuracontroller:v1`) are the same as in the 1.21.8 build — only the build setup was moved to 26.4.1 (Java 25 · `paper-api 26.4.1.build.72-alpha`).
+- Version `0.2.3+26.4.1` · release `v0.2.3+26.4.1` (2026-12-20) — "Latest" on `main` · 1.21.8 releases use tags without a suffix.
+- It needs `main` (26.4.1) of FiguraFSB, and the companion client is `main` (26.4.1) of MCmod_Figura_quadaFork.
 - Building — a Java 25 JDK · the same as "Building" below (install the FiguraFSB 26.4.1 jar into the local Maven repository, then `./mvnw package`).
 
 ## Building
@@ -156,7 +156,7 @@ the same files — change both together when the protocol changes. Test vectors 
 | 짝 클라이언트 | **Figura 포크** `0.1.6-but-ai-edited.1` 이후(지금 이름으로 `0.1.6.4` 까지) — [MCmod_Figura_quadaFork](https://github.com/kwangsoo-assemble/MCmod_Figura_quadaFork) (공식 Figura 는 상태를 못 받는다) |
 | 규약 | FSB 커스텀 패킷 하나 `figuracontroller:v1` (이진 · 틱 끝에 한 번 · 바뀐 것만) |
 | 라이선스 | MIT |
-| Minecraft 26.4.1 | 시험 가지 [`26.4.1`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/26.4.1) 가 따로 있다 (아래 «26.4.1 가지») |
+| Minecraft 26.4.1 | `main` 이 26.4.1 판이다 (아래 «26.4.1 판 (main)») · 1.21.8 판은 가지 [`1.21.8`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/1.21.8) |
 
 ⚠ 소스 주석과 문서(`API.md`)는 **한국어**다.
 
@@ -251,14 +251,14 @@ plugins/FiguraController/
 엔티티 PDC  figuracontroller:states   몹 상태
 ```
 
-## 26.4.1 가지 (시험판)
+## 26.4.1 판 (main)
 
-Paper · Purpur **26.4.1** 용 시험 가지 [`26.4.1`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/26.4.1) 가 따로 있다.
-main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4.1`)에 같은 글로 둔다. 26.3 은 지원하지 않는다(옛 `+26.3` 릴리스는 남아 있다).
+2026-12-18 부터 `main` 이 Paper · Purpur **26.4.1** 판이다. 1.21.8 판은 가지 [`1.21.8`](https://github.com/kwangsoo-assemble/MCplugin_FiguraController/tree/1.21.8) 로 옮겼다.
+이 README 는 두 가지(`main` · `1.21.8`)에 같은 글로 둔다. 이 절 밖의 설명은 1.21.8 판 기준이다. 26.3 은 지원하지 않는다(옛 `+26.3` 릴리스는 남아 있다).
 
-- 코드 · 규약(`figuracontroller:v1`)은 main 과 같다 — 빌드 설정만 26.4.1 로 올렸다(Java 25 · `paper-api 26.4.1.build.72-alpha`).
-- 버전 `0.2.3+26.4.1` · 릴리스는 아직 없다 — `v0.2.3+26.4.1` 로 내고 «Latest» 로 표시하지 않는다.
-- 필요 플러그인은 FiguraFSB 의 `26.4.1` 가지, 짝 클라이언트는 MCmod_Figura_quadaFork 의 `26.4.1` 가지다.
+- 코드 · 규약(`figuracontroller:v1`)은 1.21.8 판과 같다 — 빌드 설정만 26.4.1 로 올렸다(Java 25 · `paper-api 26.4.1.build.72-alpha`).
+- 버전 `0.2.3+26.4.1` · 릴리스 `v0.2.3+26.4.1`(2026-12-20) — `main` 의 «Latest» · 1.21.8 판 릴리스는 꼬리 없는 태그다.
+- 필요 플러그인은 FiguraFSB 의 `main`(26.4.1), 짝 클라이언트는 MCmod_Figura_quadaFork 의 `main`(26.4.1)이다.
 - 빌드 — Java 25 JDK · 아래 «빌드» 와 같다(FiguraFSB 26.4.1 jar 를 로컬 Maven 에 설치한 뒤 `./mvnw package`).
 
 ## 빌드
